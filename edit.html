@@ -24,7 +24,6 @@
  <script src="program/core/function.js" defer></script>
  <script src="program/core/menu.js" defer></script>
  <script src="program/i18n.js"></script>
- <script src="program/Question.js" defer></script>
  <script src="program/core/data.js"></script><!--データ管理-->
  <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script><!--- qrコード(外部ツール) --->
  <script src="data/edit-material-data.js"></script><!--- 素材のデータ --->
@@ -40,7 +39,7 @@
     <p>プロットを準備中...</p>
   </div>
  <header>
-   <div class="rogo" tooltip="ホームへ" onclick="window.open('index.html')"><img src="https://blue-ttt.github.io/plot/data/plot-icon.png"></div>
+   <div class="rogo" tooltip="ホームへ" onclick="window.open('index.html')"><img src="data/plot-icon.png"></div>
    <!--- 題名入力欄 --->
    <div class="title-edit i18n pc-only" contenteditable="true" role="textbox" aria-label="題名の入力エリア" tooltip="このアイデアの名前を書きましょう">
     無題のプロット | Untitled plot
@@ -51,11 +50,11 @@
    <hr>
 
    <div class="right"></div>
-   <button class="header-btn engineer-tools pc-only" tooltip="拡張機能"><icon class="btn">extension</icon></button>
-   <button class="header-btn engineer-tools pc-only" tooltip="ブランチ"><icon class="btn">fork_right</icon></button>
+   <button class="header-btn engineer-tools pc-only" tooltip="拡張機能"><icon class="btn">&#xe87b;</icon></button>
+   <button class="header-btn engineer-tools pc-only" tooltip="ブランチ"><icon class="btn">&#xebac;</icon></button>
    <button class="header-help-btn header-btn" tooltip="ヘルプ" onclick="HelpDisplay(); OverlayIsDisplay();"><icon class="btn">help</icon></button>
-   <button class="btn-head-share i18n" tooltip="共有" onclick="ShareDisplay(); OverlayIsDisplay();"><icon class="btn">ios_share</icon><span class="pc-only">共有</span></button>
-   <button class="file-settings engineer-tools" tooltip="ファイル設定"><div class="setting-icon"><icon class="btn">settings_screen</icon>設定</div></button>
+   <button class="btn-head-share i18n" tooltip="共有" onclick="ShareDisplay(); OverlayIsDisplay();"><icon class="btn">&#xe6b8</icon><span class="pc-only">共有</span></button>
+   <button class="file-settings engineer-tools" tooltip="ファイル設定"><div class="setting-icon"><icon class="btn">&#xffedf;</icon>設定</div></button>
  </header>
  <div class="help">
   <button class="btn-close" style="border-radius:10px 10px 0 0;" aria-label="閉じる" onclick="HelpClose();"><icon class="btn">close</icon>閉じる</button><hr style="margin:0;">
@@ -67,21 +66,17 @@
 
  <div class="ai-btn"><button tooltip="AI分析" onclick="OverlayIsDisplay(); YesOrNo('実行しますか？' , '取り消せません' , '実行' , 'キャンセル');"><icon class="btn">smart_toy</icon></button></div>
  
- <div class="mini-study">
-  <button class="mini-study-close btn-close i18n" aria-label="閉じる" tooltip="閉じる | close" onclick="StudyClose();"><icon class="btn">close</icon></button>
-  <iframe src="https://blue-ttt.github.io/plot/study/index" width="800px" height="100%"></iframe>
- </div>
- <!---読み込みアニメーション---><div class="loading"><lottie-player src="https://blue-ttt.github.io/plot/data/sandy_loading.json" background="transparent" speed="1" style="width: 200px; height: 200px;" loop autoplay></lottie-player></div>
+ <!---読み込みアニメーション---><div class="loading"><lottie-player src="data/sandy_loading.json" background="transparent" speed="1" style="width: 200px; height: 200px;" loop autoplay></lottie-player></div>
  <!--- 共有の選択画面 --->
  <div class="share">
-  <button class="share-close btn-close i18n" tooltip="閉じる | close" onclick="ShareClose(); OverlayIsNone();"><icon class="btn">close</icon></button>
+  <button class="share-close btn-close i18n" tooltip="閉じる | close" onclick="ShareClose(); OverlayIsNone();"><icon class="btn">&#xe5cd;</icon></button>
   <h1 class="i18n" style="margin:10px;">プロットの共有 | Sharing the plot</h1>
   <div class="share-circles" style="margin:15px 5px;">
    <div class="share-CircleAndText"><button class="btn-share-circle btn-share-downloadPlot" tooltip="再編集可能な形式でダウンロードします"><icon class="btn">file_save</icon></button><p style="margin:0; padding:0; font-size:10px;">書き出し</p></div>
    <div class="share-CircleAndText"><button class="btn-share-circle btn-share-downloadFile" tooltip="その場に応じた形式に変換してダウンロードします"><icon class="btn">download</icon></button><p style="margin:0; padding:0; font-size:10px;">ダウンロード</p></div>
    <div class="share-CircleAndText"><button class="btn-share-circle btn-share-qrcode" tooltip="QRコードを読み込み、途中から編集を続けられます"><icon class="btn">qr_code_2</icon></button><p style="margin:0; padding:0; font-size:10px;">QRで共有</p></div>
   </div>
-  <div style="background-image:url(https://blue-ttt.github.io/plot/data/plot_background_img_1.png); width:95%; padding:0; margin:5px auto;">
+  <div style="background-image:url(data/plot_background_img_1.png); width:95%; padding:0; margin:5px auto;">
    <p style="font-size:12px; color:#fff; margin:0; text-align:center; padding:0;">素敵なアイデアを残すために...</p>
    <p style="font-size:20px; color:#fff; margin:0; text-align:center; padding:0;">今すぐダウンロードだ！</p>
   </div>
@@ -89,7 +84,7 @@
   <button class="btn-share-card btn-share-webCode"><icon class="btn">code_xml</icon>Webに埋め込む</button>
   <button class="btn-share-card btn-share-otherDevice"><icon class="btn">mobile_cast</icon>スマホへ送信</button>
  </div>
- 
+ <!-- toolbar -->
  <div class="toolbar scrollbar-hidden">
   <hr class="toolbar-MobileVer-hr Mobile-only">
   <div class="toolbar-choose-area">
@@ -128,7 +123,7 @@
  <div id="plot_body"></div><!--- 画面上の要素 --->
 
  <div class="cade_QRcode_share" style="display:none;">
-  <button class="share-QRcode-close btn-close i18n" tooltip="閉じる | close" onclick="StudyClose();"><icon class="btn">close</icon></button>
+  <button class="share-QRcode-close btn-close i18n" tooltip="閉じる | close" onclick="StudyClose();"><icon class="btn">&#xe5cd;</icon></button>
   <div class="QRcode-share-QRandDecoration">
    <div id="QRcode_share" class="shareQRcode"></div><!--- 共有用QRコード --->
    <div class="QRcode_share_decoration QRcode_share_decoration_animation_1" style="right:10px; bottom:10px;"></div>
@@ -139,8 +134,8 @@
  </div>
  <script>
    const share_QRcode_data = new QRCodeStyling({
-    width: 300, height: 300, type: "svg", data: "https://blue-ttt.github.io/plot/edit",
-      image: "https://blue-ttt.github.io/plot/data/plot-icon.png",
+    width: 300, height: 300, type: "svg", data: "https://i-plot.github.io/plot/edit",
+      image: "https://i-plot.github.io/plot/data/plot-icon.png",
       // ドット（ドット絵部分）のデザイン
       dotsOptions: { color: "#824d11", type: "rounded", },
       // 背景のデザイン
@@ -221,13 +216,19 @@
     <button class="text-bold text" tooltip="文字を強調する" aria-label="文字を強調する" onclick=""><icon>format_bold</icon></button>
     <button class="text-bold text" tooltip="箇条書き" aria-label="箇条書きにする" onclick=""><icon>list</icon></button>
   </div>
-
-  </div>
+<!-- Quick up lode -->
+  <label class="QuickUplode">
+    <input type="file">
+    <div class="main">
+      <icon class="fill">add_circle</icon><p>ファイルをアップロード</p>
+    </div>
+  </label>
 <!--- ⚙️くみたて(エンジニア)モードでの追加要素 -->
 <div class="under-toolbar engineer-tools">
   <div class="mini-hint-text" id="mini-hint-textarea"></div>
   <div class="right"></div>
   <button class="undertool-fullscreen under-tools" aria-label="フルスクリーンにする"><icon class="btn">fullscreen</icon></button>
+  <input type="range" id="zoom-slider" name="zoom-slider" min="1" max="200" value="100">
 </div>
 
 <div class="Eng-menu engineer-tools">
@@ -262,10 +263,17 @@
 
    console.log(`現在のモード: ${nowmode}, 現在のツール: ${nowtool}`);
 
+  subToolsSet();
+ 
+    });
+   toolButtons_activearea[0].classList.add('nowTools'); /* 初期のtoolが「操作」だから */
+   nowtool = "move";
+  });
   // --- サブツール ---
-  const subToolsHtml = document.querySelectorAll('.subTools');
+  function subToolsSet(){
+    const subToolsHtml = document.querySelectorAll('.subTools');
 
-  if (nowtool.includes('note') || nowtool.includes('text') && nowmode.includes('eng') || nowtool.includes('pin') || nowtool.includes('material')  ) {
+    if (nowtool.includes('note') || nowtool.includes('text') && nowmode.includes('eng') || nowtool.includes('pin') || nowtool.includes('material')  ) {
 
     const thisSubToolsHtml = document.querySelector('.subTools-' + nowtool);
 
@@ -278,14 +286,7 @@
     document.documentElement.style.setProperty('--toolbarWidth', '45px');
     subToolsHtml.forEach(el => el.style.display = 'none');
   };
- 
-    });
-   toolButtons_activearea[0].classList.add('nowTools'); /* 初期のtoolが「操作」だから */
-   nowtool = "move";
-  });
- 
-
-  
+  }
 
   // --- モード機能 ----
   // モードの初期設定
@@ -316,6 +317,29 @@
     } 
     console.log(`現在のモード: ${nowmode}, 現在のツール: ${nowtool}`);
   };
+  // --Quicu up loadの処理--
+  const quick_upload = document.querySelector('.QuickUplode');
+  // ドロップ時のブラウザ機能が動作しないようにする
+  const blockList_drop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+    quick_upload.addEventListener(eventName, blockList_drop ,false);
+  });
+  // ファイルがホバーした時
+  ['dragenter', 'dragover'].forEach(eventName => {
+    window.addEventListener(eventName, () => {
+      quick_upload.classList.add('open');
+    }, false);
+  });
+  // ファイルがホバーされていない又はドロップ
+  ['dragleave', 'drop'].forEach(eventName => {
+    window.addEventListener(eventName, () => {
+      quick_upload.classList.remove('open');
+    }, false);
+  });
+
   // シンプルスタイル調節を取得(data.jsで使う)
   const simpleStyleBar = document.querySelector('.simple-style-bar');
 
@@ -331,24 +355,42 @@ const canvas = document.getElementById("canvas");
   
   // --- ブラウザ全体でキーの「ON/OFF」を監視する ---
 window.addEventListener('keydown', (event) => {
-  const keyName = event.key.toLowerCase();
-  pushKey.add(keyName);
+  const keyN = event.key.toLowerCase();
+  pushKey.add(keyN);
 
   if (!event.repeat) {
     const isCmd = event.metaKey;
     const isCtrl = event.ctrlKey;
+    const isShift = event.shiftKey;
     if(!selectElement){
     // 画面のショートカットキー
-      if (isCmd && keyName === "v") { console.log("ペースト"); }
-      if (isCmd && keyName ==="m") { event.preventDefault(); addComent(); console.log("コメント"); }
-      if (isCmd && isCtrl && keyName === "n") { event.preventDefault(); addElement_note("#fff"); }
-      if (keyName === "F1") { event.preventDefault(); HelpDisplay(); }
+      if (isCmd && keyN === "v") { console.log("ペースト"); }
+      if (isCmd && keyN ==="m") { event.preventDefault(); addComent(); console.log("コメント"); }
+      if (isCmd && isCtrl && keyN === "n") { event.preventDefault(); addElement_note("#fff"); }
+      if (keyN === "F1") { event.preventDefault(); HelpDisplay(); }
+      // toolbar
+      if(keyN === "v") { toolsRemove(); document.querySelector('.tools.edit-move').classList.add('nowTools'); nowtool = 'edit'; subToolsSet(); }
+      if(keyN === "b") { toolsRemove(); document.querySelector('.tools.MagicPencil').classList.add('nowTools'); nowtool = 'magicPen'; subToolsSet(); }
+      if(keyN === "b" && !isShift) { toolsRemove(); document.querySelector('.tools.edit-write').classList.add('nowTools'); nowtool = 'pen'; subToolsSet(); }
+      if(keyN === "n" && !isShift){ toolsRemove(); document.querySelector('.tools.edit-note').classList.add('nowTools'); nowtool = 'note'; subToolsSet(); }
+      if(keyN === "p" && !isShift){ toolsRemove(); document.querySelector('.tools.edit-pin').classList.add('nowTools'); nowtool = 'pin'; subToolsSet(); }
+      if(keyN === "t"){ toolsRemove(); document.querySelector('.tools.edit-text').classList.add('nowTools'); nowtool = 'text'; subToolsSet(); }
+      if(keyN === "m"){ toolsRemove(); document.querySelector('.tools.edit-material').classList.add('nowTools'); nowtool = 'material'; subToolsSet(); }
+      if(keyN === "g"){ toolsRemove(); document.querySelector('.tools.edit-graph').classList.add('nowTools'); nowtool = 'graph'; subToolsSet(); }
+      if(keyN === "k"){ toolsRemove(); document.querySelector('.tools.edit-file').classList.add('nowTools'); nowtool = 'uplode'; subToolsSet(); }
+      if(keyN === "p" && isShift){ addElement_pin('color', 'red'); }
+      if(keyN === "n" && isShift){ addElement_note('#fff9e6'); }
+      // modebar
+      if(keyN === "i" || keyN === "h"){ modeButtons.forEach(btn => btn.classList.remove('nowMode')); }
+      if(keyN === "i"){ changeMode('idea'); }
+      if(keyN === "h") {  changeMode('engineer'); }
     }
     //要素のショートカットキー
     if (selectElement) {
-      if (keyName === "delete") { DeleteElement(); }
-      if (isCmd && keyName === "m") { event.preventDefault(); addComent(); console.log("要素コメント"); }
-      if (isCmd && keyName === "d") { event.preventDefault(); Reproduction(); }
+      if (keyN === "delete" && isTyping || keyN === 'backspace' && !isTyping) { DeleteElement(); }
+      if(keyN === "delete" && isCmd || keyN === 'backspace' && isCmd) { DeleteElement(); }
+      if (isCmd && keyN === "m") { event.preventDefault(); addComent(); console.log("要素コメント"); }
+      if (isCmd && keyN === "d") { event.preventDefault(); Reproduction(); }
     }
   }
 });
@@ -357,7 +399,17 @@ window.addEventListener('keyup', (event) => {
 
   pushKey.delete(event.key.toLowerCase());
 });
-  
+function toolsRemove(){
+  toolButtons_activearea.forEach(btn => btn.classList.remove('nowTools'));
+}
+  if (selectElement) {
+      // 現在フォーカスされている要素が input, textarea, または contenteditable な要素（テキスト入力中）かどうかを判定
+      const activeEl = document.activeElement;
+      const isTyping = activeEl && (
+          activeEl.tagName === 'INPUT' || 
+          activeEl.tagName === 'TEXTAREA' || 
+          activeEl.isContentEditable
+      )};
 /* --- 画面の操作 --- */
   
  function update() {

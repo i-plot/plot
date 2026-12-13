@@ -77,7 +77,11 @@ let addYposition = 0;
 let isResize = false;
 let resize_startX = 0;
 let resize_startY = 0;
+let isFocus = false;
 
+window.addEventListener('focus', () => {
+    isFocus = true;
+});
 
 function edit_update () {
 
@@ -149,10 +153,10 @@ function edit_update () {
     <div class="selectArea">
         <div class="ContentsHeader">
             <button class="c-head-button c-head-act-edit engineer-tools" tooltip="要素を編集">編集</button>
-            <button class="c-head-button c-head-act-comment" tooltip="コメント"><span class="material-symbols-outlined">comment</span></button>
-            <button class="c-head-button c-head-act-delete" tooltip="削除" onclick="DeleteElement();"><span class="material-symbols-outlined">delete</span></button>
-            <button class="c-head-button c-head-act-copys" tooltip="複製" onclick="Reproduction();"><span class="material-symbols-outlined">library_add</span></button>
-            <button class="c-head-button c-head-act-more engineer-tools" tooltip="もっと表示" onclick="contentMenuDisplay();"><span class="material-symbols-outlined">more_horiz</span></button>
+            <button class="c-head-button c-head-act-comment" tooltip="コメント"><icon>&#xe0b9;</icon></button>
+            <button class="c-head-button c-head-act-delete" tooltip="削除" onclick="DeleteElement();"><icon>&#xe872;</icon></button>
+            <button class="c-head-button c-head-act-copys" tooltip="複製" onclick="Reproduction();"><icon>&#xe02e;</icon></button>
+            <button class="c-head-button c-head-act-more engineer-tools" tooltip="もっと表示" onclick="contentMenuDisplay();"><icon>&#xe5d3;</icon></button>
         </div>
         <div class="ElementOutline"></div>
         <button class="btn-drag"><span class="material-symbols-outlined">drag_pan</span></button>
@@ -166,6 +170,11 @@ function ElementSelect(id){
     const allSelect = document.querySelector('.selectArea');
     if (allSelect) {
         allSelect.remove();
+    }
+    if(selectElement){
+        isFocus = true;
+        textFocus();
+        console.log('isFocus : ' + isFocus);
     }
 
     let thisElementArray = plot_edit_data_body.find(item => item.id === id);
@@ -216,15 +225,14 @@ function ElementSelect(id){
 
     window.addEventListener('mouseup', () => {
         isItDrug = false;
-        
     });
 // ---移動処理ここまで
 
 function ElementMove () {
-    if (selectElement) { 
+    if (selectElement && !isFocus) { 
         let nowMove = false;
 
-        if (pushKey.has("arrowright")) { nowX += 5; nowMove = true; } 
+        if (pushKey.has("arrowright")) { nowX += 5; nowMove = true; }
         if (pushKey.has("arrowleft"))  { nowX -= 5; nowMove = true; }
         if (pushKey.has("arrowup"))    { nowY -= 5; nowMove = true; }
         if (pushKey.has("arrowdown"))  { nowY += 5; nowMove = true; }
@@ -243,7 +251,7 @@ window.addEventListener('mousedown', (event) => {
     if (allSelect && event.target.closest('.selectArea')) {
         return;
     }
-    if (allSelect) { allSelect.remove(); simpleStyleBar.style.display = 'none'; selectElement = null; }
+    if (allSelect) { allSelect.remove(); simpleStyleBar.style.display = 'none'; selectElement = null; isFocus = false; console.log('isFocus : ' + isFocus); }
     
 });
 
@@ -302,6 +310,12 @@ function addElement (newData) {
 function newItem_position (newElementWidth, newElementHeight) {
     addXposition = -posX + (desktopsizeX / 2) / scale - newElementWidth / 2;
     addYposition = -posY + (desktopsizeY / 2) / scale - newElementHeight / 2;
+};
+// テキストエリアがフォーカスされたら
+function textFocus () {
+    if(!selectElement || !selectElement.id) { return; }
+    const focus_element = document.getElementById(selectElement.id);
+    focus_element.focus();
 };
 
 // 削除プログラム

@@ -8,13 +8,15 @@
 .file-settings .setting-icon{ flex:5; display:flex; flex-direction:row; align-items:center; justify-content:center; }
 .file-settings .under-icon{ flex:1; }
 
-.under-toolbar{ position:fixed; bottom:0px; left:0px; width:100%; height:25px; padding:0; margin:0; display:flex; flex-direction:row; align-items:center; background-color:#a6a39986; z-index:250; }
+.under-toolbar{ position:fixed; bottom:0px; left:0px; width:100%; height:25px; padding:0; margin:0; display:flex; flex-direction:row; align-items:center; background-color:#a6a39986; backdrop-filter: blur(5px); z-index:250; }
 .under-toolbar .mini-hint-text{ font-size:12px; color:#000; margin:0 5px; }
 .under-tools{ margin:0 5px; padding:0; width:35px; height:25px; border:none; background:none; color:#000; }
 .under-tools:hover{ background-color:#f5f5f5; }
+.under-toolbar *{ opacity: 0.8; }
+.under-toolbar *:hover{ opacity: 1; }
 /* 固定型メニュー */
-.Eng-menu{ display:flex; flex-direction: column; width:300px; height:100%; background-color: var(--background-color); box-shadow: 2px 0px 10px 2px var(--shadow); position: fixed; top:50px; right: 0px; color: var(--color); }
-.Eng-menu .tab-area{ width:100%; height:30px; background-color: var(--yellowback); display: flex; flex-direction: row; }
+.Eng-menu{ display:flex; flex-direction: column; width:300px; height:100%; background-color: light-dark(#ffffffaa, #555555aa);backdrop-filter: blur(5px); box-shadow: 2px 0px 10px 2px var(--shadow); position: fixed; top:50px; right: 0px; color: var(--color); }
+.Eng-menu .tab-area{ width:100%; height:30px; background-color: light-dark(#FFF9E6aa, #8e8875aa); backdrop-filter: blur(5px); display: flex; flex-direction: row; }
 .Eng-menu .main-menuscreen{ height:calc(100%-30px); background-color: var(--background-color); display: flex; flex-direction: column; padding:0; overflow-y: auto; }
 
 /* メニュータブのスタイル */
